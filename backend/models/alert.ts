@@ -1,0 +1,1 @@
+import { Schema, model, InferSchemaType } from 'mongoose';
