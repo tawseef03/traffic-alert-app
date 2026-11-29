@@ -1,5 +1,5 @@
 import { Schema, model, InferSchemaType } from "mongoose";
-import argon2 from 'argon2';
+import * as argon2 from 'argon2';
 
 const userSchema = new Schema(
     {
@@ -31,7 +31,7 @@ userSchema.pre('validate', function () {
 });
 
 userSchema.pre('save', async function () {
-    if (!this.isModified('passwordHash') || this.passwordHash) return;
+    if (!this.isModified('passwordHash') || !this.passwordHash) return;
     this.passwordHash = await argon2.hash(this.passwordHash);
 });
 

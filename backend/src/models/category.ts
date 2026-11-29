@@ -1,9 +1,10 @@
 import { Schema, model, InferSchemaType } from 'mongoose';
+import { config } from '../config';
 
 const categorySchema = new Schema(
     {
         name:         { type: String, required: true, unique: true, trim: true},
-        decayMinutes: { type: Number, required: true, min: 1, max: 2160 },
+        decayMinutes: { type: Number, required: true, min: 1, max: config.alerts.maxLifetimeMinutes },
         icon:         { type: String, required: true },
         isActive:     { type: Boolean, default: true },
         sortOrder:    { type: Number, default: 0 }

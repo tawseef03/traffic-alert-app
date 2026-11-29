@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",           // JS version to output; Node LTS supports this
+    "module": "NodeNext",         // how import/export compile for Node
+    "moduleResolution": "NodeNext",
+    "rootDir": "src",             // your .ts source lives here
+    "outDir": "dist",             // compiled .js goes here
+    "strict": true,               // full type-checking; catches the most bugs
+    "esModuleInterop": true,      // lets `import x from 'pkg'` work with older packages
+    "resolveJsonModule": true,    // allows importing settings.json
+    "skipLibCheck": true,         // don't type-check node_modules (faster)
+    "sourceMap": true,             // error stack traces point to your .ts lines
+    "types": ["node"]
+},
+  "include": ["src"]
+}

@@ -8,7 +8,15 @@ const alertSchema = new Schema(
         photoUrl:    { type: String },
         location: {
             type:        { type: String, enum: ['Point'], default: 'Point'},
-            coordinates: { type: [Number], required: true } // [long, lat]
+            coordinates: {
+                type: [Number],
+                required: true,
+                validate: {
+                    validator: (c: number[]) =>
+                        c.length === 2 && c[0] >= -180 && c[0] <= 180 && c[1] >= -90 && c[1] <= 90,
+                    message: 'coordinates must be [long, lat]'
+                }
+            } // [long, lat]
         },
         status:      { type: String, enum: ['active', 'lingering'], default: 'active'},
         decayReason: { type: String, enum: ['expired', 'burned']},

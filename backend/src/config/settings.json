@@ -1,0 +1,17 @@
+{
+  "alerts": {
+    "maxLifetimeMinutes": 1440,
+    "stillThereWindowMinutes": 20,
+    "stillThereResetMinutes": 60,
+    "burnThreshold": 3,
+    "purgeAfterDays": 30
+  },
+  "points": {
+    "perUpvote": 1,
+    "perDownvote": 1,
+    "trustedThreshold": 100
+  },
+  "categories": {
+    "defaultId": "000000000000000000000001"
+  }
+}
