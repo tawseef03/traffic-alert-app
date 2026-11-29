@@ -16,7 +16,8 @@ const alertSchema = new Schema(
         decayedAt:   { type: Date },
         purgeAt:     { type: Date },
         upvotes:     { type: Number, default: 0, min: 0 },
-        downvotes:   { type: Number, default: 0, min: 0 }
+        downvotes:   { type: Number, default: 0, min: 0 },
+        checkRound:  { type: Number, default: 0 }
     },
     {
         timestamps: true
