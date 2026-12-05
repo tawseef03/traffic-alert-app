@@ -9,8 +9,23 @@
     "esModuleInterop": true,      // lets `import x from 'pkg'` work with older packages
     "resolveJsonModule": true,    // allows importing settings.json
     "skipLibCheck": true,         // don't type-check node_modules (faster)
-    "sourceMap": true,             // error stack traces point to your .ts lines
+    "sourceMap": true,            // error stack traces point to your .ts lines
     "types": ["node"]
 },
   "include": ["src"]
 }
+
+// Option	What it does	Without it
+// "compilerOptions":   {...}	Holds every compiler setting.	All defaults apply, which is roughly what your empty file had.
+// "target":            "ES2022"	The JavaScript version tsc outputs. ES2022 keeps modern syntax (async/await, ?., ??, class fields) because Node LTS runs it natively.	It falls back to the version's default target. If that's older, tsc rewrites modern syntax into longer, slower, harder-to-read code.
+// "module":            "NodeNext"	How import/export are compiled. NodeNext follows Node's own rules: your package.json has no "type": "module", so the output is CommonJS (require).	Output may use a module format Node doesn't expect, giving SyntaxError: Cannot use import statement outside a module or require is not defined at startup.
+// "moduleResolution":  "NodeNext"	How tsc finds the file behind an import path. It must match module, and it's why relative imports need .js ('./config/index.js').	The editor may find files that Node can't at runtime: code that compiles cleanly, then crashes with "module not found".
+// "rootDir":           "src"	Marks src/ as the top of your source, so src/config/index.ts becomes dist/config/index.js.	tsc guesses the root from your files. You can end up with dist/src/..., and importing a file from outside src/ silently changes the output layout.
+// "outDir":            "dist"	Where compiled .js files go.	Each .js is written next to its .ts file, cluttering src/ with duplicates.
+// "strict":            true	Turns on the full set of strict checks. The main ones: undefined/null must be handled, and nothing is silently any.	Code like user.passwordHash.length compiles even when passwordHash can be undefined, and crashes at runtime instead. Strict mode is where most of TypeScript's value comes from.
+// "esModuleInterop":   true	Lets import argon2 from 'argon2' work with packages written in older CommonJS style.	Default imports from those packages come out as undefined, and you'd have to write import * as argon2 from 'argon2'.
+// "resolveJsonModule": true	Allows import settings from './settings.json' and types it from the file's contents.	Error: "Cannot find module './settings.json'".
+// "skipLibCheck":      true	Skips type-checking the .d.ts files inside node_modules.	Builds are slower, and you sometimes get errors from conflicts between two libraries' type files, which you can't fix.
+// "sourceMap":         true	Writes .js.map files that link compiled lines back to your .ts lines.	Crash stack traces point to dist/services/auth.service.js:87 instead of the line you actually wrote.
+// "types":             ["node"]	Loads @types/node, which defines process, Buffer, __dirname and so on.	Since TypeScript 6, no @types packages load automatically, so you get the "Cannot find name 'process'" error you hit earlier.
+// "include":           ["src"]	Which files to compile: everything under src/.	tsc compiles every .ts it finds, including stray scripts and test files, and anything outside rootDir causes an error.

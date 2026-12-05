@@ -13,5 +13,8 @@
   },
   "categories": {
     "defaultId": "000000000000000000000001"
+  },
+  "auth": {
+    "jwtExpiresIn": "30d"
   }
 }

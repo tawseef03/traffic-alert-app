@@ -9,6 +9,7 @@ const ratingSchema = new Schema(
     { timestamps: true }
 );
 
+// Prevent one user from spamming ratings on the same alert
 ratingSchema.index({ alertId: 1, userId: 1 }, { unique: true });
 
 export type Rating = InferSchemaType<typeof ratingSchema>;

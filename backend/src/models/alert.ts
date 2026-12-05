@@ -16,7 +16,7 @@ const alertSchema = new Schema(
                         c.length === 2 && c[0] >= -180 && c[0] <= 180 && c[1] >= -90 && c[1] <= 90,
                     message: 'coordinates must be [long, lat]'
                 }
-            } // [long, lat]
+            }
         },
         status:      { type: String, enum: ['active', 'lingering'], default: 'active'},
         decayReason: { type: String, enum: ['expired', 'burned']},
