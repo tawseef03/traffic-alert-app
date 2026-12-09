@@ -13,7 +13,10 @@ const alertSchema = new Schema(
                 required: true,
                 validate: {
                     validator: (c: number[]) =>
-                        c.length === 2 && c[0] >= -180 && c[0] <= 180 && c[1] >= -90 && c[1] <= 90,
+                        c.length === 2 &&
+                        c.every(Number.isFinite) &&
+                        c[0] >= -180 && c[0] <= 180 &&
+                        c[1] >= -90 && c[1] <= 90,
                     message: 'coordinates must be [long, lat]'
                 }
             }
