@@ -1,13 +1,37 @@
-// Mount order in server.ts: express.json(), then the routes, then notFoundHandler, then errorHandler
+import { config } from './config/index.js';
+import app from './app.js';
+import { connectDb, disconnectDb } from './db.js';
 
-import express from 'express';
-import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
-import { config } from './config';
+async function main() {
+    await connectDb();
 
+    // Seeding data goes here
 
-const app = express();
+    const server = app.listen(config.port, (err?: Error) => {
+        if (err) return;
+        console.log(`Server running on port ${config.port}`);
+    });
 
-app.use(express.json());
+    // e.g. EADDRINUSE (port already taken): emitted as an event, not thrown
+    server.on('error', (err) => {
+        console.error('Server error:', err);
+        process.exit(1);
+    });
 
-app.use(notFoundHandler);
-app.use(errorHandler);
+    const shutdown = (signal: string) => {
+        console.log(`Received ${signal}. Closing server...`);
+        server.close(async () => {
+            await disconnectDb();
+            console.log('Server closed. Exiting process...');
+            process.exit(0);
+        });
+    };
+
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+}
+
+main().catch((err) => {
+    console.error('Failed to run server:', err);
+    process.exit(1);
+});
