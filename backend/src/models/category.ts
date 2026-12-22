@@ -1,5 +1,5 @@
 import { Schema, model, InferSchemaType } from 'mongoose';
-import { config } from '../config';
+import { config } from '../config/index.js';
 
 const categorySchema = new Schema(
     {

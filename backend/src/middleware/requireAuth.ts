@@ -1,10 +1,11 @@
 import type { RequestHandler } from 'express';
-import { verifyToken, type TokenPayload } from '../utils/jwt.js';
 import { UnauthorizedError, ForbiddenError } from '../utils/errors.js';
+import { findSession } from '../services/session.service.js';
+import { UserModel } from '../models/user.js';
 
 type Role = 'user' | 'admin';
 
-export const requireAuth: RequestHandler = (req, _res, next) => {
+export const requireAuth: RequestHandler = async (req, _res, next) => {
     const header = req.headers.authorization;
     if (!header?.startsWith('Bearer ')) {
         throw new UnauthorizedError('Missing token');
@@ -15,15 +16,18 @@ export const requireAuth: RequestHandler = (req, _res, next) => {
         throw new UnauthorizedError('Missing token');
     }
 
-    let payload : TokenPayload;
-
-    try {
-        payload = verifyToken(token);
-    } catch {
-        throw new UnauthorizedError('Invalid or expired token');
+    const session = await findSession(token);
+    if (!session) {
+        throw new UnauthorizedError('Invalid or expired session');
     }
 
-    req.user = { id: payload.sub, role: payload.role };
+    const user = await UserModel.findById(session.userId);
+    if (!user) {
+        throw new UnauthorizedError('User not found');
+    }
+
+    const role = user.role === 'admin' ? 'admin' : 'user';
+    req.user = { id: user._id.toString(), role: role };
     next();
 };
 

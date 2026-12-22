@@ -35,9 +35,5 @@ userSchema.pre('save', async function () {
     this.passwordHash = await argon2.hash(this.passwordHash);
 });
 
-// userSchema.methods.verifyPassword = function (password: string) {
-//     return argon2.verify(this.passwordHash!, password);
-// };
-
 export type User = InferSchemaType<typeof userSchema>;
 export const UserModel = model('User', userSchema);

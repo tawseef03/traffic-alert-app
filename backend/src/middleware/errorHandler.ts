@@ -1,6 +1,5 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import mongoose from 'mongoose';
-import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { AppError, NotFoundError } from "../utils/errors.js";
 
@@ -42,11 +41,6 @@ function toResponse(err: unknown): Mapped {
     if (err instanceof mongoose.Error.CastError) {
         return reply(400, `Invalid ${err.path}`);
     }
-
-    // TokenExpiredError extends JsonWebTokenError, so TokenExpiredError must come
-    // before JsonWebTokenError.
-    if (err instanceof jwt.TokenExpiredError) return reply(401, 'Token expired');
-    if (err instanceof jwt.JsonWebTokenError) return reply(401, 'Invalid token');
 
     if (isDuplicateKey(err)) {
         const fields = Object.keys(err.keyValue ?? {}).join(', ') || 'Value';
