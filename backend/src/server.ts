@@ -7,8 +7,7 @@ async function main() {
 
     // Seeding data goes here
 
-    const server = app.listen(config.port, (err?: Error) => {
-        if (err) return;
+    const server = app.listen(config.port, () => {
         console.log(`Server running on port ${config.port}`);
     });
 
